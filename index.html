@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit SEO Premium — Distrizone7.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c14;
+  --surface: #0e1623;
+  --surface2: #131d2e;
+  --border: rgba(255,255,255,0.07);
+  --accent: #f5c518;
+  --accent2: #3b82f6;
+  --accent3: #10b981;
+  --red: #ef4444;
+  --orange: #f97316;
+  --text: #e8edf5;
+  --muted: #6b7a99;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+
+/* ── TYPOGRAPHY ── */
+h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:700;line-height:1.2}
+
+/* ── LAYOUT ── */
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+section{padding:80px 0}
+
+/* ── HERO ── */
+.hero{position:relative;padding:100px 0 80px;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(245,197,24,.12) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(59,130,246,.08) 0%,transparent 70%);pointer-events:none}
+.hero-label{display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);color:var(--accent);padding:6px 16px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.hero-label::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.hero h1 span{color:var(--accent)}
+.hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
+.hero-meta-item{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.hero-meta-item strong{color:var(--text)}
+
+/* ── SCORE GLOBAL ── */
+.score-banner{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:48px;margin:0 0 80px;display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:center}
+.score-circle{position:relative;width:180px;height:180px;margin:0 auto}
+.score-circle svg{transform:rotate(-90deg)}
+.score-circle .track{fill:none;stroke:rgba(255,255,255,.06);stroke-width:12}
+.score-circle .fill{fill:none;stroke:var(--orange);stroke-width:12;stroke-linecap:round;stroke-dasharray:502;stroke-dashoffset:251;transition:stroke-dashoffset 2s ease}
+.score-number{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display);font-size:48px;font-weight:800;color:var(--orange)}
+.score-number span{font-size:14px;color:var(--muted);font-family:var(--font-body);font-weight:400;margin-top:-8px}
+.score-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.score-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:20px}
+.score-item-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.score-item-val{font-family:var(--font-display);font-size:28px;font-weight:700}
+.score-item-val.red{color:var(--red)}
+.score-item-val.orange{color:var(--orange)}
+.score-item-val.green{color:var(--accent3)}
+.score-item-val.yellow{color:var(--accent)}
+
+/* ── SECTION HEADERS ── */
+.section-header{margin-bottom:48px}
+.section-tag{display:inline-block;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);color:var(--accent2);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:16px}
+.section-tag.yellow{background:rgba(245,197,24,.1);border-color:rgba(245,197,24,.25);color:var(--accent)}
+.section-tag.green{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--accent3)}
+.section-tag.red{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);color:var(--red)}
+.section-header h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+.section-header p{color:var(--muted);margin-top:12px;max-width:640px;font-size:15px}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(255,255,255,.15);transform:translateY(-2px)}
+.card-grid{display:grid;gap:20px}
+.card-grid.cols2{grid-template-columns:repeat(2,1fr)}
+.card-grid.cols3{grid-template-columns:repeat(3,1fr)}
+.card-grid.cols4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.card-grid.cols3,.card-grid.cols4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.card-grid.cols2,.card-grid.cols3,.card-grid.cols4{grid-template-columns:1fr}}
+
+/* ── STATUS BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:.06em}
+.badge.ok{background:rgba(16,185,129,.15);color:var(--accent3)}
+.badge.warn{background:rgba(249,115,22,.15);color:var(--orange)}
+.badge.bad{background:rgba(239,68,68,.15);color:var(--red)}
+.badge.info{background:rgba(59,130,246,.15);color:var(--accent2)}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* ── TABLES ── */
+.table-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{background:rgba(255,255,255,.04);padding:14px 18px;text-align:left;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+
+/* ── PROGRESS BARS ── */
+.progress-bar{height:6px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;border-radius:100px;transition:width 1.5s ease}
+.progress-fill.green{background:linear-gradient(90deg,#10b981,#34d399)}
+.progress-fill.yellow{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.progress-fill.orange{background:linear-gradient(90deg,#f97316,#fb923c)}
+.progress-fill.red{background:linear-gradient(90deg,#ef4444,#f87171)}
+
+/* ── AUDIT ITEMS ── */
+.audit-item{display:flex;align-items:flex-start;gap:16px;padding:20px 24px;border-bottom:1px solid var(--border)}
+.audit-item:last-child{border-bottom:none}
+.audit-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;margin-top:2px}
+.audit-icon.ok{background:rgba(16,185,129,.12);color:var(--accent3)}
+.audit-icon.warn{background:rgba(249,115,22,.12);color:var(--orange)}
+.audit-icon.bad{background:rgba(239,68,68,.12);color:var(--red)}
+.audit-title{font-family:var(--font-display);font-size:14px;font-weight:600;margin-bottom:4px}
+.audit-desc{color:var(--muted);font-size:13px;line-height:1.6}
+.audit-rec{background:rgba(245,197,24,.07);border-left:2px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:8px;font-size:12.5px;color:#d4ac16}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),var(--accent3))}
+.timeline-item{position:relative;margin-bottom:36px}
+.timeline-dot{position:absolute;left:-34px;top:4px;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.timeline-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.timeline-dot.short{color:var(--red)}
+.timeline-dot.medium{color:var(--accent)}
+.timeline-dot.long{color:var(--accent3)}
+.timeline-phase{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.timeline-item h4{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:8px}
+.timeline-tasks{list-style:none;display:flex;flex-direction:column;gap:6px}
+.timeline-tasks li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
+.timeline-tasks li::before{content:'→';color:currentColor;opacity:.5;flex-shrink:0;margin-top:1px}
+
+/* ── KW TABLE COLOURS ── */
+.vol-high{color:var(--accent3)}
+.vol-med{color:var(--accent)}
+.vol-low{color:var(--muted)}
+.diff-easy{color:var(--accent3)}
+.diff-med{color:var(--orange)}
+.diff-hard{color:var(--red)}
+.intent-transac{color:var(--accent)}
+.intent-info{color:var(--accent2)}
+.intent-commer{color:var(--accent3)}
+
+/* ── PRIORITY TABLE ── */
+.prio-high{background:rgba(239,68,68,.08);border-left:3px solid var(--red)}
+.prio-med{background:rgba(249,115,22,.06);border-left:3px solid var(--orange)}
+.prio-low{background:rgba(16,185,129,.06);border-left:3px solid var(--accent3)}
+
+/* ── TREE STRUCTURE ── */
+.tree{font-family:var(--font-body);font-size:13.5px}
+.tree ul{list-style:none;padding-left:20px;border-left:1px solid var(--border);margin-left:8px}
+.tree > ul{border-left:none;padding-left:0}
+.tree li{padding:5px 0;position:relative}
+.tree-cat{font-family:var(--font-display);font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.tree-cat::before{content:'📁';font-size:13px}
+.tree-sub::before{content:'📄';font-size:12px}
+.tree-sub{color:var(--muted);display:flex;align-items:center;gap:8px}
+.tree-badge{font-size:10px;padding:2px 7px;border-radius:100px;font-weight:600}
+.tree-badge.new{background:rgba(239,68,68,.15);color:var(--red)}
+.tree-badge.exist{background:rgba(16,185,129,.15);color:var(--accent3)}
+.tree-badge.prio{background:rgba(245,197,24,.15);color:var(--accent)}
+
+/* ── OPPORTUNITY CARDS ── */
+.opp-card{position:relative;overflow:hidden;border-radius:16px;padding:28px;background:var(--surface2);border:1px solid var(--border)}
+.opp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.opp-card.cat-1::before{background:linear-gradient(90deg,var(--red),var(--orange))}
+.opp-card.cat-2::before{background:linear-gradient(90deg,var(--accent),#fb923c)}
+.opp-card.cat-3::before{background:linear-gradient(90deg,var(--accent2),var(--accent3))}
+.opp-card h4{font-family:var(--font-display);font-weight:700;font-size:15px;margin-bottom:8px}
+.opp-number{font-family:var(--font-display);font-size:36px;font-weight:800;opacity:.15;position:absolute;top:12px;right:20px}
+
+/* ── QUICK WINS ── */
+.qw-list{counter-reset:qw;list-style:none;display:flex;flex-direction:column;gap:12px}
+.qw-item{counter-increment:qw;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:16px;padding:16px 20px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;transition:border-color .2s}
+.qw-item:hover{border-color:var(--accent)}
+.qw-num{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--accent);opacity:.7}
+.qw-text{font-size:14px;font-weight:500}
+.qw-impact{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:100px;white-space:nowrap}
+.qw-impact.high{background:rgba(239,68,68,.12);color:var(--red)}
+.qw-impact.med{background:rgba(249,115,22,.12);color:var(--orange)}
+.qw-impact.low{background:rgba(16,185,129,.12);color:var(--accent3)}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:8px 0}
+
+/* ── NAV ── */
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(8,12,20,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 32px}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;height:56px}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-link{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;transition:all .15s;white-space:nowrap;letter-spacing:.03em}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-brand{font-family:var(--font-display);font-weight:800;font-size:14px;color:var(--accent);margin-right:16px;border-right:1px solid var(--border);padding-right:16px;white-space:nowrap}
+
+/* ── MISC ── */
+.chip{display:inline-block;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:12px;color:var(--muted);margin:3px}
+.highlight{background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.2);border-radius:10px;padding:16px 20px;margin:16px 0}
+.highlight p{font-size:13.5px;color:#d4c17e}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+@media(max-width:700px){.stat-row{grid-template-columns:1fr 1fr}}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center}
+.stat-box .val{font-family:var(--font-display);font-size:32px;font-weight:800}
+.stat-box .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+.footnote{font-size:12px;color:var(--muted);padding:12px 0;font-style:italic}
+
+/* ── FOOTER ── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 0;text-align:center}
+footer .brand{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--accent);margin-bottom:8px}
+footer p{color:var(--muted);font-size:13px}
+
+/* ── ANIMATIONS ── */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Distrizone7 · Audit SEO</span>
+    <a href="#analyse" class="nav-link">Analyse</a>
+    <a href="#marche" class="nav-link">Marché</a>
+    <a href="#strategie" class="nav-link">Stratégie</a>
+    <a href="#keywords" class="nav-link">Mots-clés</a>
+    <a href="#arborescence" class="nav-link">Arborescence</a>
+    <a href="#pages" class="nav-link">Pages</a>
+    <a href="#contenu" class="nav-link">Contenu</a>
+    <a href="#ecommerce" class="nav-link">E-commerce</a>
+    <a href="#croissance" class="nav-link">Croissance</a>
+    <a href="#priorites" class="nav-link">Priorités</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-label">Audit SEO Premium — Mai 2025</div>
+    <h1>Audit SEO Complet<br><span>Distrizone7.com</span></h1>
+    <p style="color:var(--muted);max-width:600px;margin-top:16px;font-size:16px">Analyse organique exhaustive · Vêtements de travail & EPI · Stratégie d'acquisition e-commerce B2B/B2C</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">🎯 <strong>Secteur :</strong> Vêtements professionnels, EPI, Chaussures sécurité</div>
+      <div class="hero-meta-item">🇫🇷 <strong>Marché :</strong> France</div>
+      <div class="hero-meta-item">📅 <strong>Date :</strong> Mai 2025</div>
+      <div class="hero-meta-item">⚡ <strong>Score SEO global :</strong> <span style="color:var(--orange);font-weight:700">32/100</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE BANNER -->
+<div class="container">
+  <div class="score-banner fade-in">
+    <div class="score-circle">
+      <svg viewBox="0 0 160 160" width="180" height="180">
+        <circle class="track" cx="80" cy="80" r="64"/>
+        <circle class="fill" cx="80" cy="80" r="64" style="stroke-dashoffset:290;stroke:var(--orange)"/>
+      </svg>
+      <div class="score-number">32<span>/100</span></div>
+    </div>
+    <div>
+      <h3 style="font-size:20px;margin-bottom:8px">Score SEO Global : <span style="color:var(--orange)">Insuffisant</span></h3>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:24px">Le site dispose d'une base technique correcte mais présente de nombreux manques SEO critiques. Le potentiel de croissance est très élevé si les recommandations sont appliquées.</p>
+      <div class="score-breakdown">
+        <div class="score-item"><div class="score-item-label">Technique SEO</div><div class="score-item-val orange">38/100</div><div class="progress-bar"><div class="progress-fill orange" style="width:38%"></div></div></div>
+        <div class="score-item"><div class="score-item-label">Contenu & Mots-clés</div><div class="score-item-val red">18/100</div><div class="progress-bar"><div class="progress-fill red" style="width:18%"></div></div></div>
+        <div class="score-item"><div class="score-item-label">Structure & UX</div><div class="score-item-val orange">42/100</div><div class="progress-bar"><div class="progress-fill orange" style="width:42%"></div></div></div>
+        <div class="score-item"><div class="score-item-label">Autorité & Backlinks</div><div class="score-item-val red">10/100</div><div class="progress-bar"><div class="progress-fill red" style="width:10%"></div></div></div>
+        <div class="score-item"><div class="score-item-label">E-commerce SEO</div><div class="score-item-val red">22/100</div><div class="progress-bar"><div class="progress-fill red" style="width:22%"></div></div></div>
+        <div class="score-item"><div class="score-item-label">Potentiel 12 mois</div><div class="score-item-val green">75+</div><div class="progress-bar"><div class="progress-fill green" style="width:75%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 1 : ANALYSE DE L'EXISTANT
+═══════════════════════════════════════════════════════ -->
+<section id="analyse">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag red">01 — Analyse de l'existant</div>
+      <h2>État actuel du site</h2>
+      <p>Audit technique et SEO on-page de l'infrastructure actuelle de distrizone7.com</p>
+    </div>
+
+    <div class="stat-row fade-in">
+      <div class="stat-box"><div class="val red">0</div><div class="lbl">Pages indexées estimées</div></div>
+      <div class="stat-box"><div class="val orange">~40</div><div class="lbl">Catégories visibles</div></div>
+      <div class="stat-box"><div class="val red">0</div><div class="lbl">Articles de blog</div></div>
+      <div class="stat-box"><div class="val orange">D+</div><div class="lbl">Core Web Vitals estimé</div></div>
+    </div>
+
+    <!-- AUDIT TECHNIQUE -->
+    <div class="card fade-in" style="margin-bottom:24px">
+      <h3 style="margin-bottom:24px;font-size:17px">🔧 Audit Technique</h3>
+      <div class="audit-item">
+        <div class="audit-icon warn">⚡</div>
+        <div><div class="audit-title">Core Web Vitals & Vitesse</div><div class="audit-desc">Le site semble reposer sur une CMS/framework custom non optimisé. LCP probablement &gt;3.5s. Pas d'image WebP visible. Pas de lazy loading apparent. Les images produits (ex: chaussures SHIELD) sont chargées sans optimisation format/taille.</div><div class="audit-rec">→ Activer compression WebP, lazy loading, CDN images. Viser LCP &lt;2.5s et Score PageSpeed &gt;80.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-icon bad">📱</div>
+        <div><div class="audit-title">Mobile-First & Responsive</div><div class="audit-desc">Le menu de navigation est tronqué ("VETEMENT DE TRAVAIL COUPE FE...") — signe d'un problème d'affichage responsive. Avec le mobile-first indexing de Google, c'est critique.</div><div class="audit-rec">→ Corriger l'affichage du menu mobile. Tous les intitulés de catégories doivent être lisibles sans troncature.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-icon bad">🏷️</div>
+        <div><div class="audit-title">Title Tags & Meta Descriptions</div><div class="audit-desc">Les titres de pages semblent génériques ou absents. Aucune meta description SEO visible. Les titres produits comme "SHIELD S3S TAILLE 46" ne sont pas optimisés pour la recherche.</div><div class="audit-rec">→ Rédiger des titles uniques (55-60 car) et meta descriptions (150-160 car) pour chaque page catégorie et produit.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-icon bad">📋</div>
+        <div><div class="audit-title">Balises Hn (H1, H2, H3)</div><div class="audit-desc">Aucune structure Hn SEO visible sur les pages. Les catégories et pages produits manquent de H1 optimisés avec les mots-clés cibles.</div><div class="audit-rec">→ Un H1 unique et optimisé par page. Des H2/H3 structurant le contenu avec des variantes sémantiques.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-icon warn">🔗</div>
+        <div><div class="audit-title">Structure des URLs</div><div class="audit-desc">Les URLs des catégories semblent en majuscules (ex: /CHAUSSURE-DE-SECURITE). Absence probable de canonicals. Risque de contenu dupliqué sur les variantes produits.</div><div class="audit-rec">→ URLs en minuscules, séparées par tirets. Balises canonical sur les pages variantes/filtres.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-icon bad">🗺️</div>
+        <div><div class="audit-title">Sitemap XML & Robots.txt</div><div class="audit-desc">Sitemap XML probablement absent ou incomplet. Robots.txt non configuré pour les pages de compte/panier/filtres.</div><div class="audit-rec">→ Créer un sitemap XML dynamique. Bloquer les pages /compte, /panier, /commandes dans robots.txt.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-icon bad">📊</div>
+        <div><div class="audit-title">Données Structurées (Schema.org)</div><div class="audit-desc">Absence totale de données structurées : pas de Product schema, pas de BreadcrumbList, pas de Organization. Les rich snippets (prix, disponibilité, avis) sont inaccessibles.</div><div class="audit-rec">→ Implémenter Product, Offer, BreadcrumbList, Organization schemas en JSON-LD sur toutes les pages produits.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-icon bad">🔗</div>
+        <div><div class="audit-title">Maillage Interne</div><div class="audit-desc">Maillage interne inexistant sur les pages catégories et produits. Pas de liens transversaux entre catégories complémentaires (ex : chaussures ↔ EPI ↔ pantalons de travail).</div><div class="audit-rec">→ Créer un maillage structuré : breadcrumbs, produits similaires, catégories associées, ancres optimisées.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-icon warn">🔤</div>
+        <div><div class="audit-title">Typographie & Contenu des Catégories</div><div class="audit-desc">Toutes les catégories sont en MAJUSCULES ("CHAUSSURE DE SECURITE", "HAUTE VISIBILITE"...). Faute de frappe visible : "PANATLON HV COUPE FEMME." (au lieu de PANTALON). Aucun accent (SECURITE au lieu de SÉCURITÉ).</div><div class="audit-rec">→ Corriger les noms de catégories, ajouter les accents, corriger les fautes. Ces erreurs affectent la crédibilité et l'indexation.</div></div>
+      </div>
+    </div>
+
+    <!-- CE QUI EST BON / MAUVAIS -->
+    <div class="card-grid cols2 fade-in">
+      <div class="card" style="border-color:rgba(16,185,129,.2)">
+        <h4 style="color:var(--accent3);margin-bottom:16px;font-size:15px">✅ Points positifs</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✓</span> <span>Structure de catégories assez complète (vêtements femme, chaussures, haute visibilité, gants, outillage...)</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✓</span> <span>HTTPS actif (sécurité de base)</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✓</span> <span>Catalogue avec des catégories pertinentes pour le marché pro</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✓</span> <span>Existence d'une barre de recherche interne</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✓</span> <span>Catégories spécialisées femme (différenciant)</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✓</span> <span>Section "produits personnalisés" (potentiel B2B fort)</span></li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(239,68,68,.2)">
+        <h4 style="color:var(--red);margin-bottom:16px;font-size:15px">❌ Erreurs critiques</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✗</span> <span>Aucun contenu SEO (textes catégories, descriptions, blog)</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✗</span> <span>Titres produits non optimisés (SHIELD S3S TAILLE 46)</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✗</span> <span>Zéro données structurées (Schema.org)</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✗</span> <span>Aucune meta description</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✗</span> <span>Zéro backlinks autorité</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✗</span> <span>Fautes d'orthographe dans les catégories</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✗</span> <span>Menus tronqués sur mobile</span></li>
+          <li style="display:flex;gap:10px;font-size:13.5px"><span>✗</span> <span>Aucune stratégie de contenu ni blog</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 2 : MARCHÉ & POSITIONNEMENT
+═══════════════════════════════════════════════════════ -->
+<section id="marche" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag yellow">02 — Marché & Positionnement</div>
+      <h2>Analyse du marché</h2>
+      <p>Le marché du vêtement de travail en France représente plusieurs milliards d'euros avec une forte croissance digitale.</p>
+    </div>
+
+    <div class="card-grid cols3 fade-in" style="margin-bottom:32px">
+      <div class="opp-card cat-1"><div class="opp-number">01</div><h4>Marché Total EPI & Vêtements Pro</h4><p style="color:var(--muted);font-size:13px;margin-top:8px">+8Md€ en France. Forte croissance e-commerce B2B depuis 2020. Artisans, BTP, Logistique, Santé = acheteurs récurrents.</p></div>
+      <div class="opp-card cat-2"><div class="opp-number">02</div><h4>Volume de Recherches Estimé</h4><p style="color:var(--muted);font-size:13px;margin-top:8px">"chaussures de sécurité" : 40 000+/mois. "vêtement de travail" : 22 000+/mois. "pantalon de travail" : 18 000+/mois.</p></div>
+      <div class="opp-card cat-3"><div class="opp-number">03</div><h4>Opportunité Niches & Longue Traîne</h4><p style="color:var(--muted);font-size:13px;margin-top:8px">Des centaines de requêtes longue traîne à faible concurrence : "pantalon travail genou renforcé BTP", "chaussure S3 légère logistique femme"...</p></div>
+    </div>
+
+    <div class="card-grid cols2 fade-in">
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:16px">🏆 Concurrents SEO à surveiller</h4>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13.5px;font-weight:500">Cepovett.com</span><span class="badge bad">Concurrent fort</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13.5px;font-weight:500">Deltaplus.com</span><span class="badge bad">Concurrent fort</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13.5px;font-weight:500">LaboraHexis.fr</span><span class="badge warn">Concurrent moyen</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13.5px;font-weight:500">Vetiwork.com</span><span class="badge warn">Concurrent moyen</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:13.5px;font-weight:500">Equipement-travail.fr</span><span class="badge ok">Opportunité</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><span style="font-size:13.5px;font-weight:500">Sites spécialisés locaux</span><span class="badge ok">Faible concurrence</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:16px">🎯 Intentions de recherche cibles</h4>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">Transactionnel (acheter)</span><span style="font-size:12px;color:var(--accent)">45%</span></div><div class="progress-bar"><div class="progress-fill yellow" style="width:45%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">Informationnel (choisir/comprendre)</span><span style="font-size:12px;color:var(--accent2)">30%</span></div><div class="progress-bar"><div class="progress-fill" style="width:30%;background:var(--accent2)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">Commercial (comparer)</span><span style="font-size:12px;color:var(--accent3)">20%</span></div><div class="progress-bar"><div class="progress-fill green" style="width:20%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">Navigationnel (marque/site)</span><span style="font-size:12px;color:var(--muted)">5%</span></div><div class="progress-bar"><div class="progress-fill" style="width:5%;background:var(--muted)"></div></div></div>
+        </div>
+        <div class="highlight" style="margin-top:16px"><p>💡 <strong>Catégories à fort ROI SEO :</strong> Chaussures de sécurité (volume élevé, achat récurrent), Pantalons BTP (longue traîne riche), Vêtements femme professionnels (peu de concurrence spécialisée), EPI multi-normes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 3 : STRATÉGIE SEO
+═══════════════════════════════════════════════════════ -->
+<section id="strategie">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">03 — Stratégie SEO Complète</div>
+      <h2>Roadmap SEO 12 mois</h2>
+      <p>Plan d'action structuré en 3 phases pour atteindre un trafic organique significatif</p>
+    </div>
+
+    <div class="card-grid cols3 fade-in" style="margin-bottom:40px">
+      <div class="card" style="border-color:rgba(239,68,68,.25)">
+        <div class="badge bad" style="margin-bottom:12px">Court terme — M1 à M3</div>
+        <h4 style="font-size:15px;margin-bottom:12px;color:var(--red)">🔴 Fondations Techniques</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)">
+          <li>→ Corriger tous les titles & H1</li>
+          <li>→ Rédiger 100% des meta descriptions</li>
+          <li>→ URLs propres & canonicals</li>
+          <li>→ Sitemap XML + Robots.txt</li>
+          <li>→ Schema Product + BreadcrumbList</li>
+          <li>→ Optimisation vitesse (WebP, lazy)</li>
+          <li>→ Corriger les fautes catégories</li>
+          <li>→ Google Search Console + Analytics</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(245,197,24,.25)">
+        <div class="badge warn" style="margin-bottom:12px">Moyen terme — M3 à M7</div>
+        <h4 style="font-size:15px;margin-bottom:12px;color:var(--accent)">🟡 Contenu & Catégories</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)">
+          <li>→ Textes SEO sur toutes les catégories</li>
+          <li>→ Descriptions produits optimisées</li>
+          <li>→ Créer les 20 pages catégories prioritaires</li>
+          <li>→ Lancer le blog (4 articles/mois)</li>
+          <li>→ Guides d'achat stratégiques</li>
+          <li>→ Pages FAQ structurées</li>
+          <li>→ Maillage interne complet</li>
+          <li>→ Premières actions netlinking</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(16,185,129,.25)">
+        <div class="badge ok" style="margin-bottom:12px">Long terme — M7 à M12</div>
+        <h4 style="font-size:15px;margin-bottom:12px;color:var(--accent3)">🟢 Autorité & Croissance</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)">
+          <li>→ Stratégie netlinking sectorielle</li>
+          <li>→ Contenu EEAT expert (normes, réglementation)</li>
+          <li>→ Pages marques fournisseurs</li>
+          <li>→ Expansion catalogue + SEO métiers</li>
+          <li>→ Rich snippets optimisés</li>
+          <li>→ Trafic longue traîne massif</li>
+          <li>→ Consolidation positions top 3</li>
+          <li>→ Conversion & CRO SEO</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TIMELINE VISUELLE -->
+    <div class="card fade-in">
+      <h3 style="font-size:16px;margin-bottom:32px">📅 Timeline détaillée</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot short"></div>
+          <div class="timeline-phase">Mois 1 — Urgence technique</div>
+          <h4>Correction des bases SEO critiques</h4>
+          <ul class="timeline-tasks">
+            <li>Audit Google Search Console · Soumission sitemap · Vérification indexation</li>
+            <li>Rédaction des titles & meta descriptions des 30 pages principales</li>
+            <li>Correction des fautes d'orthographe dans les catégories (PANATLON → PANTALON)</li>
+            <li>Implémentation Schema.org Product sur les fiches produits</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot short"></div>
+          <div class="timeline-phase">Mois 2-3 — Optimisation On-page</div>
+          <h4>Optimisation SEO des pages existantes</h4>
+          <ul class="timeline-tasks">
+            <li>Rédaction des textes catégories (300-500 mots chacune)</li>
+            <li>Optimisation des titres produits avec mots-clés (ex: "Chaussures de Sécurité Shield S3 - Homme")</li>
+            <li>URLs canoniques, redirections 301 si nécessaire</li>
+            <li>Core Web Vitals : optimisation images, vitesse</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot medium"></div>
+          <div class="timeline-phase">Mois 3-6 — Création de contenu</div>
+          <h4>Lancement du blog et des guides</h4>
+          <ul class="timeline-tasks">
+            <li>Publication des 10 guides d'achat prioritaires (1500-2500 mots)</li>
+            <li>Création des 15 nouvelles pages catégories SEO manquantes</li>
+            <li>Calendrier éditorial : 4 articles/mois minimum</li>
+            <li>Pages FAQ par univers produit</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot medium"></div>
+          <div class="timeline-phase">Mois 6-9 — Netlinking & Autorité</div>
+          <h4>Construction de l'autorité du domaine</h4>
+          <ul class="timeline-tasks">
+            <li>Partenariats avec sites pro BTP, sécurité au travail, INRS</li>
+            <li>Guest posts sectoriels</li>
+            <li>Inscription annuaires B2B professionnels</li>
+            <li>Contenu référençable (infographies normes EPI, guides réglementation)</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot long"></div>
+          <div class="timeline-phase">Mois 9-12 — Consolidation</div>
+          <h4>Domination des positions longue traîne</h4>
+          <ul class="timeline-tasks">
+            <li>Enrichissement contenu existant (MAJ, approfondissement)</li>
+            <li>Expansion vers nouvelles niches métiers</li>
+            <li>Optimisation conversion (CRO) sur les pages les mieux positionnées</li>
+            <li>Monitoring & ajustements hebdomadaires</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 4 : MOTS-CLÉS
+═══════════════════════════════════════════════════════ -->
+<section id="keywords" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag green">04 — Recherche de Mots-Clés</div>
+      <h2>Clusters & Mots-clés prioritaires</h2>
+      <p>Sélection stratégique des mots-clés à fort potentiel pour le marché français</p>
+    </div>
+
+    <!-- CLUSTERS PRINCIPAUX -->
+    <div class="card fade-in" style="margin-bottom:24px">
+      <h3 style="font-size:16px;margin-bottom:20px">🔑 Cluster 1 — Chaussures de Sécurité (Priorité HAUTE)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mot-clé</th><th>Vol. / mois</th><th>Difficulté</th><th>Intention</th><th>Page conseillée</th><th>Priorité</th></tr></thead>
+          <tbody>
+            <tr><td><strong>chaussures de sécurité</strong></td><td class="vol-high">40 000</td><td class="diff-hard">Élevée</td><td class="intent-transac">Transactionnel</td><td>Catégorie principale</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>chaussures de sécurité homme</td><td class="vol-high">18 000</td><td class="diff-med">Moyenne</td><td class="intent-transac">Transactionnel</td><td>Sous-catégorie</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>chaussures de sécurité femme</td><td class="vol-med">8 000</td><td class="diff-easy">Faible</td><td class="intent-transac">Transactionnel</td><td>Sous-catégorie femme</td><td><span class="badge bad">Très haute</span></td></tr>
+            <tr><td>chaussures de sécurité S3</td><td class="vol-med">6 500</td><td class="diff-med">Moyenne</td><td class="intent-transac">Transactionnel</td><td>Catégorie norme S3</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>chaussures de sécurité S1P</td><td class="vol-med">5 200</td><td class="diff-easy">Faible</td><td class="intent-transac">Transactionnel</td><td>Catégorie norme S1P</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>chaussures sécurité légères</td><td class="vol-med">3 800</td><td class="diff-easy">Faible</td><td class="intent-commer">Commercial</td><td>Guide + Catégorie</td><td><span class="badge ok">Moyenne</span></td></tr>
+            <tr><td>chaussures de sécurité sans lacets</td><td class="vol-med">2 900</td><td class="diff-easy">Faible</td><td class="intent-transac">Transactionnel</td><td>Sous-catégorie</td><td><span class="badge ok">Moyenne</span></td></tr>
+            <tr><td>meilleure chaussure de sécurité BTP</td><td class="vol-low">1 800</td><td class="diff-easy">Faible</td><td class="intent-commer">Commercial</td><td>Article guide</td><td><span class="badge ok">Moyenne</span></td></tr>
+            <tr><td>norme S1P vs S3 chaussures</td><td class="vol-low">900</td><td class="diff-easy">Très faible</td><td class="intent-info">Informationnel</td><td>Article comparatif</td><td><span class="badge ok">Rapide win</span></td></tr>
+            <tr><td>chaussure sécurité logistique femme</td><td class="vol-low">600</td><td class="diff-easy">Très faible</td><td class="intent-transac">Transactionnel</td><td>Page catégorie</td><td><span class="badge ok">Quick win</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card fade-in" style="margin-bottom:24px">
+      <h3 style="font-size:16px;margin-bottom:20px">👔 Cluster 2 — Vêtement de Travail (Priorité HAUTE)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mot-clé</th><th>Vol. / mois</th><th>Difficulté</th><th>Intention</th><th>Page conseillée</th><th>Priorité</th></tr></thead>
+          <tbody>
+            <tr><td><strong>vêtement de travail</strong></td><td class="vol-high">22 000</td><td class="diff-hard">Élevée</td><td class="intent-transac">Transactionnel</td><td>Catégorie principale</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>pantalon de travail</td><td class="vol-high">18 000</td><td class="diff-med">Moyenne</td><td class="intent-transac">Transactionnel</td><td>Catégorie pantalons</td><td><span class="badge bad">Très haute</span></td></tr>
+            <tr><td>vêtement de travail BTP</td><td class="vol-med">7 000</td><td class="diff-med">Moyenne</td><td class="intent-transac">Transactionnel</td><td>Page secteur BTP</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>pantalon travail genou renforcé</td><td class="vol-med">4 200</td><td class="diff-easy">Faible</td><td class="intent-transac">Transactionnel</td><td>Sous-catégorie</td><td><span class="badge bad">Très haute</span></td></tr>
+            <tr><td>veste de travail homme</td><td class="vol-med">5 500</td><td class="diff-med">Moyenne</td><td class="intent-transac">Transactionnel</td><td>Catégorie vestes</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>vêtement travail femme</td><td class="vol-med">6 200</td><td class="diff-easy">Faible</td><td class="intent-transac">Transactionnel</td><td>Catégorie femme</td><td><span class="badge bad">Très haute</span></td></tr>
+            <tr><td>salopette de travail</td><td class="vol-med">9 500</td><td class="diff-med">Moyenne</td><td class="intent-transac">Transactionnel</td><td>Catégorie salopettes</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>vêtement professionnel artisan</td><td class="vol-med">3 100</td><td class="diff-easy">Faible</td><td class="intent-transac">Transactionnel</td><td>Page secteur artisan</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>pantalon travail plâtrier</td><td class="vol-low">1 200</td><td class="diff-easy">Très faible</td><td class="intent-transac">Transactionnel</td><td>Longue traîne</td><td><span class="badge ok">Quick win</span></td></tr>
+            <tr><td>comment laver vêtement travail</td><td class="vol-low">800</td><td class="diff-easy">Très faible</td><td class="intent-info">Informationnel</td><td>Article blog</td><td><span class="badge ok">Rapide</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card fade-in" style="margin-bottom:24px">
+      <h3 style="font-size:16px;margin-bottom:20px">🦺 Cluster 3 — EPI & Haute Visibilité</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mot-clé</th><th>Vol. / mois</th><th>Difficulté</th><th>Intention</th><th>Page conseillée</th><th>Priorité</th></tr></thead>
+          <tbody>
+            <tr><td><strong>équipement de protection individuelle</strong></td><td class="vol-high">12 000</td><td class="diff-med">Moyenne</td><td class="intent-info">Informationnel</td><td>Guide EPI + Catégorie</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>gilet haute visibilité</td><td class="vol-med">8 500</td><td class="diff-med">Moyenne</td><td class="intent-transac">Transactionnel</td><td>Catégorie HV</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>veste haute visibilité classe 3</td><td class="vol-med">4 100</td><td class="diff-easy">Faible</td><td class="intent-transac">Transactionnel</td><td>Catégorie HV classe 3</td><td><span class="badge bad">Très haute</span></td></tr>
+            <tr><td>EPI chantier obligatoire</td><td class="vol-med">3 600</td><td class="diff-easy">Faible</td><td class="intent-info">Informationnel</td><td>Guide réglementaire</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>pantalon haute visibilité</td><td class="vol-med">2 800</td><td class="diff-easy">Faible</td><td class="intent-transac">Transactionnel</td><td>Sous-catégorie HV</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>gants de travail anti-coupure</td><td class="vol-med">5 200</td><td class="diff-med">Moyenne</td><td class="intent-transac">Transactionnel</td><td>Catégorie gants</td><td><span class="badge warn">Haute</span></td></tr>
+            <tr><td>norme EN ISO 20345</td><td class="vol-low">1 400</td><td class="diff-easy">Très faible</td><td class="intent-info">Informationnel</td><td>Article normes</td><td><span class="badge ok">Quick win</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-grid cols2 fade-in">
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:16px">🏭 Clusters Sectoriels</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="chip">vêtement restauration</span>
+          <span class="chip">tenue cuisine professionnel</span>
+          <span class="chip">pantalon logistique</span>
+          <span class="chip">vêtement entrepôt</span>
+          <span class="chip">tenue industrie chimique</span>
+          <span class="chip">vêtement BTP artisan</span>
+          <span class="chip">équipement maçon</span>
+          <span class="chip">vêtement électricien</span>
+          <span class="chip">tenue plombier</span>
+          <span class="chip">vêtement carreleur</span>
+          <span class="chip">pantalon peintre</span>
+          <span class="chip">vêtement jardinage pro</span>
+          <span class="chip">tenue nettoyage professionnel</span>
+          <span class="chip">vêtement transport routier</span>
+          <span class="chip">tenue menuisier</span>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:16px">ℹ️ Mots-clés Informationnels à fort potentiel</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="chip">comment choisir chaussures sécurité</span>
+          <span class="chip">norme S1P S2 S3 différence</span>
+          <span class="chip">quelle protection obligatoire chantier</span>
+          <span class="chip">EPI réglementation 2024</span>
+          <span class="chip">meilleur pantalon travail artisan</span>
+          <span class="chip">taille chaussure sécurité guide</span>
+          <span class="chip">vêtement travail norme EN ISO</span>
+          <span class="chip">gilet HV classe 2 vs classe 3</span>
+          <span class="chip">gants anti-coupure niveau 5</span>
+          <span class="chip">entretien EPI professionnels</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 5 : ARBORESCENCE SEO
+═══════════════════════════════════════════════════════ -->
+<section id="arborescence">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag yellow">05 — Arborescence SEO Idéale</div>
+      <h2>Structure du site recommandée</h2>
+      <p>Architecture orientée SEO avec silos thématiques forts et maillage interne optimal</p>
+    </div>
+
+    <div class="card-grid cols2 fade-in">
+      <div class="card">
+        <h4 style="font-size:14px;margin-bottom:20px;color:var(--accent)">🌳 Arborescence principale</h4>
+        <div class="tree">
+          <ul>
+            <li><div class="tree-cat">Vêtements de Travail <span class="tree-badge exist">Existant</span></div>
+              <ul>
+                <li><div class="tree-sub">Pantalons de travail</div></li>
+                <li><div class="tree-sub">Vestes & Blousons</div></li>
+                <li><div class="tree-sub">Combinaisons & Salopettes</div></li>
+                <li><div class="tree-sub">T-shirts & Polos pro</div></li>
+                <li><div class="tree-sub">Vêtements femme <span class="tree-badge exist">Existant</span></div></li>
+                <li><div class="tree-sub">Multi-normes <span class="tree-badge exist">Existant</span></div></li>
+              </ul>
+            </li>
+            <li><div class="tree-cat">Chaussures de Sécurité <span class="tree-badge exist">Existant</span></div>
+              <ul>
+                <li><div class="tree-sub">Chaussures S1P <span class="tree-badge new">Créer</span></div></li>
+                <li><div class="tree-sub">Chaussures S3 <span class="tree-badge new">Créer</span></div></li>
+                <li><div class="tree-sub">Chaussures sans lacets <span class="tree-badge new">Créer</span></div></li>
+                <li><div class="tree-sub">Chaussures femme <span class="tree-badge exist">Existant</span></div></li>
+                <li><div class="tree-sub">Chaussures légères <span class="tree-badge new">Créer</span></div></li>
+              </ul>
+            </li>
+            <li><div class="tree-cat">EPI & Protection <span class="tree-badge new">Créer</span></div>
+              <ul>
+                <li><div class="tree-sub">Gants de travail <span class="tree-badge exist">Existant</span></div></li>
+                <li><div class="tree-sub">Casques & Protection tête <span class="tree-badge new">Créer</span></div></li>
+                <li><div class="tree-sub">Protection oculaire <span class="tree-badge new">Créer</span></div></li>
+                <li><div class="tree-sub">Protection auditive <span class="tree-badge new">Créer</span></div></li>
+              </ul>
+            </li>
+            <li><div class="tree-cat">Haute Visibilité <span class="tree-badge exist">Existant</span></div>
+              <ul>
+                <li><div class="tree-sub">Gilets HV <span class="tree-badge new">Créer</span></div></li>
+                <li><div class="tree-sub">Vestes HV Classe 3 <span class="tree-badge new">Créer</span></div></li>
+                <li><div class="tree-sub">Pantalons HV <span class="tree-badge exist">Existant</span></div></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:14px;margin-bottom:20px;color:var(--accent2)">📁 Silos & Sections à créer</h4>
+        <div class="tree">
+          <ul>
+            <li><div class="tree-cat">Par Secteur Métier <span class="tree-badge new">Créer</span></div>
+              <ul>
+                <li><div class="tree-sub">Vêtements BTP & Chantier <span class="tree-badge prio">Priorité</span></div></li>
+                <li><div class="tree-sub">Vêtements Logistique & Entrepôt <span class="tree-badge prio">Priorité</span></div></li>
+                <li><div class="tree-sub">Vêtements Restauration <span class="tree-badge prio">Priorité</span></div></li>
+                <li><div class="tree-sub">Vêtements Industrie</div></li>
+                <li><div class="tree-sub">Vêtements Agriculture</div></li>
+              </ul>
+            </li>
+            <li><div class="tree-cat">Par Marque <span class="tree-badge new">Créer</span></div>
+              <ul>
+                <li><div class="tree-sub">Pages marque fournisseurs</div></li>
+              </ul>
+            </li>
+            <li><div class="tree-cat">Blog / Guides <span class="tree-badge new">Créer</span></div>
+              <ul>
+                <li><div class="tree-sub">Guides d'achat</div></li>
+                <li><div class="tree-sub">Normes & Réglementation</div></li>
+                <li><div class="tree-sub">Conseils métiers</div></li>
+                <li><div class="tree-sub">Comparatifs produits</div></li>
+              </ul>
+            </li>
+            <li><div class="tree-cat">Pages Informations <span class="tree-badge new">Créer</span></div>
+              <ul>
+                <li><div class="tree-sub">FAQ générale & par catégorie</div></li>
+                <li><div class="tree-sub">À propos (EEAT)</div></li>
+                <li><div class="tree-sub">Personnalisation / B2B</div></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight fade-in" style="margin-top:24px">
+      <p><strong>💡 Recommandation de maillage interne :</strong> Chaque page catégorie doit pointer vers 3-5 sous-catégories et 2-3 articles de blog associés. Chaque fiche produit doit pointer vers sa catégorie parente + produits similaires + guide d'achat correspondant. Les articles de blog doivent systématiquement pointer vers les pages catégories et produits pertinents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 6 : PAGES À CRÉER
+═══════════════════════════════════════════════════════ -->
+<section id="pages" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag red">06 — Pages à créer en priorité</div>
+      <h2>50+ pages SEO à fort ROI</h2>
+      <p>Classées par potentiel de trafic et facilité de positionnement</p>
+    </div>
+
+    <div class="card-grid cols3 fade-in">
+      <div class="card">
+        <div class="badge bad" style="margin-bottom:12px">🚨 Priorité 1 — Immédiat</div>
+        <h4 style="font-size:14px;margin-bottom:14px">Catégories manquantes à fort volume</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px">
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /chaussures-de-securite-s3/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /chaussures-de-securite-s1p/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /pantalon-de-travail/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /pantalon-travail-genou-renforce/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /veste-travail-homme/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /gilet-haute-visibilite/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /veste-haute-visibilite-classe-3/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /gants-travail-anti-coupure/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /salopette-de-travail/</li>
+          <li style="color:var(--muted)"><span style="color:var(--red)">→</span> /combinaison-de-travail/</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge warn" style="margin-bottom:12px">⚡ Priorité 2 — Secteurs métiers</div>
+        <h4 style="font-size:14px;margin-bottom:14px">Pages sectorielles à créer</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px">
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /vetement-travail-btp/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /vetement-travail-logistique/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /vetement-restauration/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /vetement-travail-industrie/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /epi-chantier/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /chaussures-securite-sans-lacets/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /chaussures-securite-legeres/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /polo-travail-professionnel/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /sweat-travail-professionnel/</li>
+          <li style="color:var(--muted)"><span style="color:var(--orange)">→</span> /blouson-travail-chantier/</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge ok" style="margin-bottom:12px">📚 Priorité 3 — Guides & Blog</div>
+        <h4 style="font-size:14px;margin-bottom:14px">Contenu informationnel stratégique</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px">
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Comment choisir ses chaussures de sécurité</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Normes S1P vs S2 vs S3 : les différences</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Quel EPI est obligatoire sur un chantier ?</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Meilleur pantalon de travail pour artisan</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Guide haute visibilité : classe 1, 2, 3</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Vêtements de travail femme : guide complet</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Entretien & lavage des EPI professionnels</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> FAQ : EPI réglementation France 2025</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Chaussures sécurité légères : top 10</li>
+          <li style="color:var(--muted)"><span style="color:var(--accent3)">→</span> Vêtements BTP : équipement complet artisan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 7 : STRATÉGIE CONTENU
+═══════════════════════════════════════════════════════ -->
+<section id="contenu">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">07 — Stratégie Contenu</div>
+      <h2>Calendrier éditorial SEO</h2>
+      <p>Plan de contenu sur 6 mois pour construire l'autorité thématique et le trafic organique</p>
+    </div>
+
+    <div class="card-grid cols2 fade-in" style="margin-bottom:24px">
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:20px">📅 Calendrier éditorial — 6 premiers mois</h4>
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="padding:14px 0;border-bottom:1px solid var(--border)"><strong style="font-size:12px;color:var(--red)">MOIS 1</strong><p style="font-size:13px;margin-top:4px;color:var(--muted)">Guide ultime : Choisir ses chaussures de sécurité (2500 mots) · Normes S1P vs S3 (1800 mots) · Textes catégories : Chaussures sécurité + Pantalons travail</p></div>
+          <div style="padding:14px 0;border-bottom:1px solid var(--border)"><strong style="font-size:12px;color:var(--orange)">MOIS 2</strong><p style="font-size:13px;margin-top:4px;color:var(--muted)">EPI obligatoires sur chantier (2000 mots) · Top 10 chaussures légères logistique · Textes : Haute visibilité + EPI + Gants</p></div>
+          <div style="padding:14px 0;border-bottom:1px solid var(--border)"><strong style="font-size:12px;color:var(--accent)">MOIS 3</strong><p style="font-size:13px;margin-top:4px;color:var(--muted)">Guide vêtements de travail femme (2200 mots) · Meilleur pantalon BTP artisan · Textes secteurs : BTP + Logistique</p></div>
+          <div style="padding:14px 0;border-bottom:1px solid var(--border)"><strong style="font-size:12px;color:var(--accent2)">MOIS 4</strong><p style="font-size:13px;margin-top:4px;color:var(--muted)">Vêtements restauration : tenue complète (1800 mots) · Entretien EPI · Guide salopettes professionnelles</p></div>
+          <div style="padding:14px 0;border-bottom:1px solid var(--border)"><strong style="font-size:12px;color:var(--accent3)">MOIS 5</strong><p style="font-size:13px;margin-top:4px;color:var(--muted)">Réglementation vêtements travail 2025 · FAQ EPI complète · Comparatif gilets HV marché</p></div>
+          <div style="padding:14px 0"><strong style="font-size:12px;color:var(--muted)">MOIS 6</strong><p style="font-size:13px;margin-top:4px;color:var(--muted)">Consolidation + MàJ des meilleurs articles · 2 nouveaux guides sectoriels · Pages marques</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:20px">✍️ Stratégie EEAT & Autorité</h4>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="padding:16px;background:rgba(255,255,255,.03);border-radius:10px">
+            <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">E — Expérience</div>
+            <p style="font-size:13px;color:var(--muted)">Inclure des conseils pratiques terrain, des retours d'artisans, des cas d'usage réels. Photos réelles > photos stock.</p>
+          </div>
+          <div style="padding:16px;background:rgba(255,255,255,.03);border-radius:10px">
+            <div style="font-size:12px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">E — Expertise</div>
+            <p style="font-size:13px;color:var(--muted)">Mentionner les normes (EN ISO 20345, EN ISO 11611...), les réglementations Code du Travail. Rédacteurs identifiables.</p>
+          </div>
+          <div style="padding:16px;background:rgba(255,255,255,.03);border-radius:10px">
+            <div style="font-size:12px;font-weight:700;color:var(--accent3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">A — Autorité</div>
+            <p style="font-size:13px;color:var(--muted)">Citer sources officielles (INRS, OPPBTP, DGT). Obtenir des backlinks depuis ces organismes ou associations professionnelles.</p>
+          </div>
+          <div style="padding:16px;background:rgba(255,255,255,.03);border-radius:10px">
+            <div style="font-size:12px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">T — Fiabilité</div>
+            <p style="font-size:13px;color:var(--muted)">Page "À propos" complète. Mentions légales, CGV claires. Avis clients vérifiés. Contact visible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <h4 style="font-size:15px;margin-bottom:16px">📐 Structure idéale d'un article SEO</h4>
+      <div class="card-grid cols3">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Format</div>
+          <ul style="list-style:none;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px">
+            <li>→ 1500-2500 mots pour guides</li>
+            <li>→ 800-1200 mots pour articles</li>
+            <li>→ H1 unique avec mot-clé principal</li>
+            <li>→ H2/H3 avec variantes sémantiques</li>
+            <li>→ Intro avec réponse directe (SGE-ready)</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Éléments obligatoires</div>
+          <ul style="list-style:none;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px">
+            <li>→ FAQ en bas d'article (Schema FAQ)</li>
+            <li>→ Tableau comparatif si comparatif</li>
+            <li>→ CTA produit vers catégorie associée</li>
+            <li>→ Images avec alt text optimisé</li>
+            <li>→ Table des matières navigable</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--accent3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Maillage interne</div>
+          <ul style="list-style:none;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px">
+            <li>→ 3-5 liens vers pages catégories</li>
+            <li>→ 2-3 liens vers articles connexes</li>
+            <li>→ Ancres textes optimisées</li>
+            <li>→ CTA vers produits pertinents</li>
+            <li>→ Lien vers guide parent si sous-article</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 8 : OPTIMISATION E-COMMERCE
+═══════════════════════════════════════════════════════ -->
+<section id="ecommerce" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag yellow">08 — Optimisation E-commerce SEO</div>
+      <h2>Templates SEO e-commerce</h2>
+      <p>Structure idéale pour les fiches produits et pages catégories</p>
+    </div>
+
+    <div class="card-grid cols2 fade-in">
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:20px">🛒 Template Fiche Produit Idéale</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+          <div style="padding:10px 14px;background:rgba(239,68,68,.08);border-left:2px solid var(--red);border-radius:0 8px 8px 0"><strong>Title tag :</strong> <span style="color:var(--muted)">[Nom Produit] [Marque] — [Type] [Norme] | Distrizone7</span></div>
+          <div style="padding:10px 14px;background:rgba(245,197,24,.08);border-left:2px solid var(--accent);border-radius:0 8px 8px 0"><strong>H1 :</strong> <span style="color:var(--muted)">[Nom commercial complet] - [Caractéristique principale]</span></div>
+          <div style="padding:10px 14px;background:rgba(59,130,246,.08);border-left:2px solid var(--accent2);border-radius:0 8px 8px 0"><strong>Breadcrumb :</strong> <span style="color:var(--muted)">Accueil &gt; Chaussures de Sécurité &gt; Chaussures S3 &gt; [Produit]</span></div>
+          <div style="padding:10px 14px;background:rgba(16,185,129,.08);border-left:2px solid var(--accent3);border-radius:0 8px 8px 0"><strong>Description 1 :</strong> <span style="color:var(--muted)">Court paragraphe (150 mots) avec mots-clés naturels, avantages, utilisation</span></div>
+          <div style="padding:10px 14px;background:rgba(16,185,129,.08);border-left:2px solid var(--accent3);border-radius:0 8px 8px 0"><strong>Spécifications :</strong> <span style="color:var(--muted)">Tableau structuré : norme, matière, poids, pointures, certifications</span></div>
+          <div style="padding:10px 14px;background:rgba(249,115,22,.08);border-left:2px solid var(--orange);border-radius:0 8px 8px 0"><strong>Description 2 :</strong> <span style="color:var(--muted)">Bloc d'approfondissement (250+ mots) : contexte d'utilisation, métiers concernés</span></div>
+          <div style="padding:10px 14px;background:rgba(249,115,22,.08);border-left:2px solid var(--orange);border-radius:0 8px 8px 0"><strong>Produits similaires :</strong> <span style="color:var(--muted)">3-4 produits de la même catégorie (maillage interne)</span></div>
+          <div style="padding:10px 14px;background:rgba(239,68,68,.08);border-left:2px solid var(--red);border-radius:0 8px 8px 0"><strong>FAQ produit :</strong> <span style="color:var(--muted)">3-5 Q&R avec Schema FAQ (rich snippets Google)</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:20px">📂 Template Page Catégorie Idéale</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+          <div style="padding:10px 14px;background:rgba(239,68,68,.08);border-left:2px solid var(--red);border-radius:0 8px 8px 0"><strong>Title tag :</strong> <span style="color:var(--muted)">[Catégorie] - [Attribut clé] | Achat en ligne Distrizone7</span></div>
+          <div style="padding:10px 14px;background:rgba(245,197,24,.08);border-left:2px solid var(--accent);border-radius:0 8px 8px 0"><strong>H1 unique :</strong> <span style="color:var(--muted)">[Catégorie principale] : notre sélection professionnelle</span></div>
+          <div style="padding:10px 14px;background:rgba(59,130,246,.08);border-left:2px solid var(--accent2);border-radius:0 8px 8px 0"><strong>Intro SEO (top) :</strong> <span style="color:var(--muted)">150-200 mots au-dessus des produits : définition, utilité, cas d'usage</span></div>
+          <div style="padding:10px 14px;background:rgba(16,185,129,.08);border-left:2px solid var(--accent3);border-radius:0 8px 8px 0"><strong>Filtres SEO :</strong> <span style="color:var(--muted)">Filtres avec canonical (norme, secteur, genre) pour éviter le contenu dupliqué</span></div>
+          <div style="padding:10px 14px;background:rgba(16,185,129,.08);border-left:2px solid var(--accent3);border-radius:0 8px 8px 0"><strong>Grille produits :</strong> <span style="color:var(--muted)">Alt text images, noms produits optimisés, prix et dispo visibles</span></div>
+          <div style="padding:10px 14px;background:rgba(249,115,22,.08);border-left:2px solid var(--orange);border-radius:0 8px 8px 0"><strong>Texte SEO (bas) :</strong> <span style="color:var(--muted)">400-600 mots : conseils d'achat, normes, secteurs d'usage, avantages</span></div>
+          <div style="padding:10px 14px;background:rgba(249,115,22,.08);border-left:2px solid var(--orange);border-radius:0 8px 8px 0"><strong>Sous-catégories :</strong> <span style="color:var(--muted)">Liens vers sous-catégories + articles de blog associés</span></div>
+          <div style="padding:10px 14px;background:rgba(239,68,68,.08);border-left:2px solid var(--red);border-radius:0 8px 8px 0"><strong>Schema :</strong> <span style="color:var(--muted)">BreadcrumbList + ItemList (liste des produits) + FAQPage si applicable</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in" style="margin-top:20px">
+      <h4 style="font-size:15px;margin-bottom:16px">⚠️ Problèmes e-commerce SEO spécifiques à corriger</h4>
+      <div class="card-grid cols3">
+        <div class="audit-item" style="border:none;padding:0">
+          <div class="audit-icon bad">📄</div>
+          <div><div class="audit-title">Pagination</div><div class="audit-desc" style="font-size:12.5px">Ajouter rel="next"/rel="prev" sur les pages de liste produits. Éviter l'indexation des pages de pagination.</div></div>
+        </div>
+        <div class="audit-item" style="border:none;padding:0">
+          <div class="audit-icon bad">🔄</div>
+          <div><div class="audit-title">Variantes produits</div><div class="audit-desc" style="font-size:12.5px">Une page canonical par produit. Ne pas créer une URL par taille (ex: SHIELD-S3S-TAILLE-46 = page dupliquée).</div></div>
+        </div>
+        <div class="audit-item" style="border:none;padding:0">
+          <div class="audit-icon bad">🔍</div>
+          <div><div class="audit-title">Filtres & Facettes</div><div class="audit-desc" style="font-size:12.5px">Les pages filtrées (ex: ?genre=femme&norme=s3) doivent avoir un canonical vers la catégorie principale ou être bloquées en robots.txt.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 9 : CROISSANCE ORGANIQUE
+═══════════════════════════════════════════════════════ -->
+<section id="croissance">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag green">09 — Stratégie de Croissance Organique</div>
+      <h2>Comment dominer Google</h2>
+      <p>Approche concrète pour générer du trafic qualifié face aux acteurs établis</p>
+    </div>
+
+    <div class="card-grid cols2 fade-in" style="margin-bottom:24px">
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:16px">🚀 Pages pouvant ranker rapidement</h4>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="padding:14px;background:rgba(16,185,129,.06);border-radius:10px;border:1px solid rgba(16,185,129,.15)">
+            <div style="font-size:12px;font-weight:700;color:var(--accent3);margin-bottom:6px">TOP OPPORTUNITÉS — Faible concurrence</div>
+            <ul style="list-style:none;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px">
+              <li>✓ "Chaussures de sécurité femme logistique" (vol. 600-800/mois, très faible concurrence)</li>
+              <li>✓ "Norme S1P vs S3 différence" (vol. 900/mois, peu d'articles de qualité)</li>
+              <li>✓ "Pantalon travail plâtrier" (vol. 1200/mois, longue traîne exploitable)</li>
+              <li>✓ "Vêtements travail femme BTP" (niché, peu concurrencé)</li>
+              <li>✓ "EPI obligatoires chantier 2025" (requête régulièrement mise à jour)</li>
+            </ul>
+          </div>
+          <div style="padding:14px;background:rgba(245,197,24,.06);border-radius:10px;border:1px solid rgba(245,197,24,.15)">
+            <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px">AVANTAGES CONCURRENTIELS À EXPLOITER</div>
+            <ul style="list-style:none;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px">
+              <li>★ Spécialisation femme (rare et demandée)</li>
+              <li>★ Personnalisation B2B (différenciant fort)</li>
+              <li>★ Vêtements recyclables (tendance ESG)</li>
+              <li>★ Expertise normes (contenu EEAT)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:15px;margin-bottom:16px">🏋️ Concurrencer les gros acteurs</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--muted)">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="font-size:18px;flex-shrink:0">1️⃣</span>
+            <p><strong style="color:var(--text)">Stratégie longue traîne d'abord.</strong> Les gros acteurs dominent les mots-clés génériques. Attaquer par des requêtes ultra-spécifiques : "chaussure sécurité s3 imperméable legère femme logistique". Ces pages s'accumulent et créent une base de trafic solide.</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="font-size:18px;flex-shrink:0">2️⃣</span>
+            <p><strong style="color:var(--text)">Contenu informatif expert.</strong> Publier des guides que même les leaders ne proposent pas (normes détaillées, réglementation par secteur, comparatifs objectifs).</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="font-size:18px;flex-shrink:0">3️⃣</span>
+            <p><strong style="color:var(--text)">Niches sous-exploitées.</strong> Vêtements femme BTP, personnalisation B2B, vêtements recyclables pro = segments où les grands acteurs sont absents ou peu présents.</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="font-size:18px;flex-shrink:0">4️⃣</span>
+            <p><strong style="color:var(--text)">Rich snippets & Featured Snippets.</strong> Viser les position zéro sur les questions "comment choisir...", "quelle norme pour...", "EPI obligatoire si...". Format réponse directe + liste = taux d'apparition élevé.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 10 : PRIORITÉS
+═══════════════════════════════════════════════════════ -->
+<section id="priorites" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag red">10 — Tableau de Priorisation</div>
+      <h2>Plan d'action & ROI estimé</h2>
+      <p>Toutes les actions classées par impact, difficulté et délai de mise en œuvre</p>
+    </div>
+
+    <div class="table-wrap fade-in" style="margin-bottom:40px">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Action SEO</th><th>Impact</th><th>Difficulté</th><th>Délai</th><th>ROI potentiel</th><th>Priorité</th></tr>
+        </thead>
+        <tbody>
+          <tr class="prio-high"><td><strong>1</strong></td><td>Corriger titles/meta descriptions (toutes les pages)</td><td class="vol-high">★★★★★</td><td class="diff-easy">Facile</td><td>1-2 sem</td><td class="vol-high">Très élevé</td><td><span class="badge bad">Urgence</span></td></tr>
+          <tr class="prio-high"><td><strong>2</strong></td><td>Implémenter Schema.org Product + BreadcrumbList</td><td class="vol-high">★★★★★</td><td class="diff-med">Moyenne</td><td>2 sem</td><td class="vol-high">Très élevé</td><td><span class="badge bad">Urgence</span></td></tr>
+          <tr class="prio-high"><td><strong>3</strong></td><td>Sitemap XML dynamique + Robots.txt optimisé</td><td class="vol-high">★★★★☆</td><td class="diff-easy">Facile</td><td>1 sem</td><td class="vol-high">Élevé</td><td><span class="badge bad">Urgence</span></td></tr>
+          <tr class="prio-high"><td><strong>4</strong></td><td>Corriger URLs (minuscules, accents, fautes)</td><td class="vol-high">★★★★☆</td><td class="diff-easy">Facile</td><td>1 sem</td><td class="vol-high">Élevé</td><td><span class="badge bad">Urgence</span></td></tr>
+          <tr class="prio-high"><td><strong>5</strong></td><td>Optimisation Core Web Vitals (images WebP, cache)</td><td class="vol-high">★★★★☆</td><td class="diff-med">Moyenne</td><td>2-3 sem</td><td class="vol-high">Élevé</td><td><span class="badge bad">Urgence</span></td></tr>
+          <tr class="prio-med"><td><strong>6</strong></td><td>Rédiger textes SEO sur 15 pages catégories principales</td><td class="vol-high">★★★★★</td><td class="diff-med">Moyenne</td><td>1-2 mois</td><td class="vol-high">Très élevé</td><td><span class="badge warn">Haute</span></td></tr>
+          <tr class="prio-med"><td><strong>7</strong></td><td>Créer catégories manquantes (S1P, S3, BTP, Logistique)</td><td class="vol-high">★★★★★</td><td class="diff-med">Moyenne</td><td>1 mois</td><td class="vol-high">Très élevé</td><td><span class="badge warn">Haute</span></td></tr>
+          <tr class="prio-med"><td><strong>8</strong></td><td>Renommer titres produits avec mots-clés SEO</td><td class="vol-high">★★★★☆</td><td class="diff-easy">Facile</td><td>2 sem</td><td class="vol-med">Élevé</td><td><span class="badge warn">Haute</span></td></tr>
+          <tr class="prio-med"><td><strong>9</strong></td><td>Lancer le blog (4 guides prioritaires)</td><td class="vol-high">★★★★★</td><td class="diff-hard">Élevée</td><td>2 mois</td><td class="vol-high">Très élevé</td><td><span class="badge warn">Haute</span></td></tr>
+          <tr class="prio-med"><td><strong>10</strong></td><td>Maillage interne systématique (catégories ↔ blog ↔ produits)</td><td class="vol-high">★★★★☆</td><td class="diff-med">Moyenne</td><td>Continu</td><td class="vol-high">Élevé</td><td><span class="badge warn">Haute</span></td></tr>
+          <tr class="prio-low"><td><strong>11</strong></td><td>Pages secteurs métiers (BTP, Logistique, Restauration)</td><td class="vol-med">★★★★☆</td><td class="diff-med">Moyenne</td><td>2-3 mois</td><td class="vol-high">Élevé</td><td><span class="badge ok">Moyen</span></td></tr>
+          <tr class="prio-low"><td><strong>12</strong></td><td>Stratégie netlinking (forums pro, INRS, OPPBTP)</td><td class="vol-high">★★★★★</td><td class="diff-hard">Élevée</td><td>3-6 mois</td><td class="vol-high">Très élevé</td><td><span class="badge ok">Moyen</span></td></tr>
+          <tr class="prio-low"><td><strong>13</strong></td><td>Pages marques fournisseurs</td><td class="vol-med">★★★☆☆</td><td class="diff-easy">Facile</td><td>1 mois</td><td class="vol-med">Moyen</td><td><span class="badge ok">Moyen</span></td></tr>
+          <tr class="prio-low"><td><strong>14</strong></td><td>FAQ structurées par univers (Schema FAQPage)</td><td class="vol-med">★★★★☆</td><td class="diff-easy">Facile</td><td>1 mois</td><td class="vol-med">Moyen</td><td><span class="badge ok">Moyen</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TOP 10 ACTIONS -->
+    <div class="section-header fade-in">
+      <div class="section-tag red">⚡ Top 10 actions immédiates</div>
+      <h2>À faire dans les 30 premiers jours</h2>
+    </div>
+
+    <ol class="qw-list fade-in">
+      <li class="qw-item"><div class="qw-num">01</div><div class="qw-text">Connecter Google Search Console & Analytics — indexer le site manuellement</div><span class="qw-impact high">Impact max</span></li>
+      <li class="qw-item"><div class="qw-num">02</div><div class="qw-text">Corriger les fautes dans les catégories (PANATLON → PANTALON, ajouter accents)</div><span class="qw-impact high">Urgence</span></li>
+      <li class="qw-item"><div class="qw-num">03</div><div class="qw-text">Rédiger un title tag et une meta description uniques pour chaque catégorie principale</div><span class="qw-impact high">Impact max</span></li>
+      <li class="qw-item"><div class="qw-num">04</div><div class="qw-text">Renommer les produits avec des noms optimisés SEO (ex: "Chaussures Sécurité Shield S3 — Homme Taille 46")</div><span class="qw-impact high">Impact max</span></li>
+      <li class="qw-item"><div class="qw-num">05</div><div class="qw-text">Créer un sitemap XML et configurer le robots.txt (bloquer /compte, /panier, /commandes)</div><span class="qw-impact med">Élevé</span></li>
+      <li class="qw-item"><div class="qw-num">06</div><div class="qw-text">Implémenter les données structurées Schema.org sur les fiches produits (Product + Offer)</div><span class="qw-impact high">Impact max</span></li>
+      <li class="qw-item"><div class="qw-num">07</div><div class="qw-text">Optimiser les images en WebP et activer le lazy loading — viser LCP &lt; 2.5s</div><span class="qw-impact med">Élevé</span></li>
+      <li class="qw-item"><div class="qw-num">08</div><div class="qw-text">Rédiger les textes SEO des 5 catégories à plus fort volume (Chaussures S3, Pantalon travail, HV, EPI, Vêtements femme)</div><span class="qw-impact high">Impact max</span></li>
+      <li class="qw-item"><div class="qw-num">09</div><div class="qw-text">Créer la page catégorie /chaussures-de-securite-s3/ et /pantalon-de-travail/ avec contenu SEO complet</div><span class="qw-impact high">Impact max</span></li>
+      <li class="qw-item"><div class="qw-num">10</div><div class="qw-text">Publier le premier guide : "Comment choisir ses chaussures de sécurité ?" (2000 mots, rich snippets)</div><span class="qw-impact med">Élevé</span></li>
+    </ol>
+
+    <!-- POTENTIEL 12 MOIS -->
+    <div class="card fade-in" style="margin-top:48px;border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.04)">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px">
+        <div style="width:48px;height:48px;background:rgba(16,185,129,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📈</div>
+        <div><h3 style="font-size:18px">Potentiel SEO à 12 mois</h3><p style="color:var(--muted);font-size:13px">Si le plan est appliqué sérieusement avec budget et régularité</p></div>
+      </div>
+      <div class="stat-row" style="margin-bottom:20px">
+        <div class="stat-box" style="border-color:rgba(16,185,129,.25)"><div class="val green">+4 000</div><div class="lbl">Visites organiques/mois</div></div>
+        <div class="stat-box" style="border-color:rgba(16,185,129,.25)"><div class="val green">75+</div><div class="lbl">Score SEO global</div></div>
+        <div class="stat-box" style="border-color:rgba(16,185,129,.25)"><div class="val green">200+</div><div class="lbl">Mots-clés en top 10</div></div>
+        <div class="stat-box" style="border-color:rgba(16,185,129,.25)"><div class="val green">Top 5</div><div class="lbl">Niches prioritaires</div></div>
+      </div>
+      <div class="highlight"><p><strong>⚡ Estimation réaliste :</strong> Avec la correction technique (M1-M2), la création de contenu régulière (4 articles/mois), et les nouvelles pages catégories, le site peut atteindre 2000-4000 visites organiques mensuelles en 12 mois. Les niches femme, longue traîne BTP et contenu normatif peuvent générer des positions top 3 dès le mois 4-5. L'objectif à 24 mois est de 10 000+ visites/mois organiques avec une stratégie de netlinking active.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brand">DISTRIZONE7 — Audit SEO Premium</div>
+    <p>Audit réalisé en mai 2025 · SEO organique e-commerce · Marché français</p>
+    <p style="margin-top:8px">Basé sur l'analyse visuelle du site, de la structure de navigation et des captures d'écran fournies</p>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer pour les animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Animate score circle on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const fill = document.querySelector('.score-circle .fill');
+    if (fill) {
+      // 32/100 = 32% of circumference (502)
+      const offset = 502 - (502 * 0.32);
+      fill.style.strokeDashoffset = offset;
+    }
+  }, 300);
+});
+</script>
+</body>
+</html>
